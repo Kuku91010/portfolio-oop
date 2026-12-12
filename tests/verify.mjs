@@ -28,6 +28,20 @@ repo.add(p2);
 assert.equal(repo.getAll().length, 2);
 console.log("[PASS] 1. 정상 동작: 유효한 프로젝트 생성 및 저장소 등록 확인");
 
+// 1a. 정상 동작: 카테고리·키워드 검색과 정렬 결과 확인
+const queryState = new FilterState();
+queryState.setCategory("web");
+assert.deepEqual(repo.query(queryState).map((project) => project.title), ["Campus Club Platform"]);
+queryState.setCategory("all");
+queryState.setKeyword("fastapi");
+assert.deepEqual(repo.query(queryState).map((project) => project.title), ["AI Stock News Summarizer"]);
+queryState.setKeyword("");
+assert.deepEqual(repo.query(queryState).map((project) => project.title), ["Campus Club Platform", "AI Stock News Summarizer"]);
+queryState.setSortOrder("asc");
+assert.deepEqual(repo.query(queryState).map((project) => project.title), ["AI Stock News Summarizer", "Campus Club Platform"]);
+assert.deepEqual(repo.getAll().map((project) => project.title), ["AI Stock News Summarizer", "Campus Club Platform"]);
+console.log("[PASS] 1a. 검색/분류/정렬: 카테고리·기술 태그 검색·정렬 순서와 원본 목록 유지 확인");
+
 // 2. 경계/예외 상황: 종료일이 시작일보다 빠른 경우 생성 거부
 assert.throws(() => {
   new Project({
@@ -97,7 +111,10 @@ assert.equal(result, false);
 assert.equal(filter.category, "ai");
 assert.equal(filter.setSortOrder("invalid"), false);
 assert.equal(filter.sortOrder, "desc");
-console.log("[PASS] 4. 상태 유지: 잘못된 카테고리 요청 거부 및 기존 상태('ai') 보존 확인");
+filter.setKeyword("유효 검색어");
+assert.equal(filter.setKeyword(null), false);
+assert.equal(filter.keyword, "유효 검색어");
+console.log("[PASS] 4. 상태 유지: 잘못된 카테고리·정렬·검색어 요청 거부 및 기존 상태 보존 확인");
 
 // 5. 원본 데이터 불변성 & 조건 해제 복구
 filter.setKeyword("존재하지않는검색어");
