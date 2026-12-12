@@ -28,7 +28,7 @@ ProjectView (카드와 결과 상태 표시)
 
 - **[Project](https://github.com/Kuku91010/portfolio-oop/blob/main/js/Project.js)**는 제목, 카테고리, 설명, 기간, 태그를 보유한다. 생성 시 필수값, 허용 카테고리, YYYY-MM 날짜 형식, 기간 순서와 태그를 검증하며, 카테고리와 검색어에 맞는지 판단한다.
 - **[ProjectRepository](https://github.com/Kuku91010/portfolio-oop/blob/main/js/ProjectRepository.js)**는 Project 객체를 중복 없이 보관하고 조건에 맞는 목록을 반환한다. 조회 결과를 복사해 정렬하므로 저장된 원본 순서는 바뀌지 않는다.
-- **[FilterState](https://github.com/Kuku91010/portfolio-oop/blob/main/js/FilterState.js)**는 현재 카테고리, 검색어, 정렬 방향을 관리한다. 유효하지 않은 카테고리나 정렬 요청은 거부하고 기존 상태를 유지하며, 초기화 동작은 기본 조건으로 되돌린다.
+- **[FilterState](https://github.com/Kuku91010/portfolio-oop/blob/main/js/FilterState.js)**는 현재 카테고리, 검색어, 정렬 방향을 관리한다. 유효하지 않은 카테고리와 정렬 값, 문자열이 아닌 검색어 변경 요청은 거부하고 기존 상태를 유지한다. 초기화 동작은 기본 조건으로 되돌린다.
 - **[ProjectView](https://github.com/Kuku91010/portfolio-oop/blob/main/js/ProjectView.js)**는 결과 수, 카드, 검색 결과가 없는 경우의 안내를 DOM에 표시한다. 데이터 문자열은 HTML 이스케이프 후 삽입한다.
 - **[PortfolioController](https://github.com/Kuku91010/portfolio-oop/blob/main/js/app.js)**는 브라우저 이벤트를 받고 FilterState 변경, 저장소 조회, 뷰 갱신을 연결한다. 데이터는 [js/app.js](https://github.com/Kuku91010/portfolio-oop/blob/main/js/app.js)의 INITIAL_PROJECTS에 정의되어 Project 생성과 저장소 등록에 사용된다.
 
