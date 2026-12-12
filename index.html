@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jahwan Ku | Portfolio (OOP Refactored)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <button class="theme-btn" id="themeToggle">☀️ Light Mode</button>
+    </div>
+
+    <header>
+      <h1>구자환 <span>(Jahwan Ku)</span></h1>
+      <p class="typing-wrap">
+        <span id="typingText"></span><span class="cursor"></span>
+      </p>
+    </header>
+
+    <section>
+      <h2>About Me</h2>
+      <div class="about-box">
+        <p>
+          한국외국어대학교 컴퓨터공학부에서 소프트웨어와 시스템의 원리를 탐구하고 있습니다. 
+          데이터 파이프라인 구축과 AI 기반 백엔드 서비스 개발에 깊은 관심이 있으며, 
+          문제를 단계별로 분해해 끝까지 구현해 내는 과정을 즐깁니다.
+        </p>
+        <br />
+        <p>
+          <strong>Beyond Coding:</strong> 코트 위에서 팀원들과 호흡을 맞추는 <strong>배구(Volleyball)</strong>와 
+          몰입감 있는 스토리의 <strong>애니메이션(Anime)</strong> 감상을 좋아합니다.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tech Stack</h2>
+      <div class="skills-wrap">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">Java / Spring Boot</span>
+        <span class="skill-pill">C / ARM Assembly</span>
+        <span class="skill-pill">JavaScript / Node.js</span>
+        <span class="skill-pill">SQL</span>
+        <span class="skill-pill">FastAPI</span>
+        <span class="skill-pill">Pandas / Scikit-learn</span>
+        <span class="skill-pill">Git / GitHub</span>
+      </div>
+    </section>
+
+    <!-- 객체지향으로 개선된 Projects 섹션 -->
+    <section>
+      <div class="section-header">
+        <h2>Projects <span class="count-badge" id="projectCount">0</span></h2>
+        <div class="filter-group" id="filterButtons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="ai">AI / Data</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="embedded">Embedded</button>
+        </div>
+      </div>
+
+      <!-- 검색 및 정렬 컨트롤 추가 -->
+      <div class="control-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="제목, 설명, 기술 태그 검색..." />
+        <select id="sortSelect" class="sort-select">
+          <option value="desc">최신순 (Newest)</option>
+          <option value="asc">오래된순 (Oldest)</option>
+        </select>
+        <button id="resetBtn" class="reset-btn">초기화</button>
+      </div>
+
+      <!-- ProjectView 객체가 동적으로 카드를 렌더링하는 컨테이너 -->
+      <div class="card-grid" id="projectGrid"></div>
+    </section>
+
+    <footer>
+      <a href="https://github.com/Kuku91010" target="_blank">GitHub (@Kuku91010)</a>
+      <button class="copy-btn" id="copyEmailBtn">📋 이메일 복사</button>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">이메일 주소가 클립보드에 복사되었습니다!</div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
+
