@@ -1,0 +1,2 @@
+{"name":"portfolio-oop","private":true,"type":"module","scripts":{"test":"node tests/verify.mjs"}}
+
