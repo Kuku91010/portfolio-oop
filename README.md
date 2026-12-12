@@ -24,11 +24,13 @@ ProjectRepository → Project (항목 정보·검색 조건 판단)
 ProjectView (카드와 결과 상태 표시)
 ~~~
 
-- **Project**는 제목, 카테고리, 설명, 기간, 태그를 보유한다. 생성 시 필수값, 허용 카테고리, YYYY-MM 날짜 형식, 기간 순서와 태그를 검증하며, 카테고리와 검색어에 맞는지 판단한다.
-- **ProjectRepository**는 Project 객체를 중복 없이 보관하고 조건에 맞는 목록을 반환한다. 조회 결과를 복사해 정렬하므로 저장된 원본 순서는 바뀌지 않는다.
-- **FilterState**는 현재 카테고리, 검색어, 정렬 방향을 관리한다. 유효하지 않은 카테고리나 정렬 요청은 거부하고 기존 상태를 유지하며, 초기화 동작은 기본 조건으로 되돌린다.
-- **ProjectView**는 결과 수, 카드, 검색 결과가 없는 경우의 안내를 DOM에 표시한다. 데이터 문자열은 HTML 이스케이프 후 삽입한다.
-- **PortfolioController**는 브라우저 이벤트를 받고 FilterState 변경, 저장소 조회, 뷰 갱신을 연결한다. 데이터는 [js/app.js](https://github.com/Kuku91010/portfolio-oop/blob/main/js/app.js)의 INITIAL_PROJECTS에 정의되어 Project 생성과 저장소 등록에 사용된다.
+여기에는 세 가지 객체지향 관점을 적용했다. **캡슐화**는 Project와 FilterState의 private 상태 및 검증 동작에 적용해 잘못된 값이 내부 상태로 들어오지 않도록 했다. **책임 분리와 협력**은 항목 규칙, 목록 조회, 검색 상태, 화면 표시를 서로 다른 객체에 맡기고 PortfolioController가 순서대로 연결하는 방식으로 구현했다. 객체 간 연결에는 **합성**을 사용했다. 상속은 서로 다른 프로젝트 종류가 별도 동작을 갖지 않아 도입하지 않았다.
+
+- **[Project](https://github.com/Kuku91010/portfolio-oop/blob/main/js/Project.js)**는 제목, 카테고리, 설명, 기간, 태그를 보유한다. 생성 시 필수값, 허용 카테고리, YYYY-MM 날짜 형식, 기간 순서와 태그를 검증하며, 카테고리와 검색어에 맞는지 판단한다.
+- **[ProjectRepository](https://github.com/Kuku91010/portfolio-oop/blob/main/js/ProjectRepository.js)**는 Project 객체를 중복 없이 보관하고 조건에 맞는 목록을 반환한다. 조회 결과를 복사해 정렬하므로 저장된 원본 순서는 바뀌지 않는다.
+- **[FilterState](https://github.com/Kuku91010/portfolio-oop/blob/main/js/FilterState.js)**는 현재 카테고리, 검색어, 정렬 방향을 관리한다. 유효하지 않은 카테고리나 정렬 요청은 거부하고 기존 상태를 유지하며, 초기화 동작은 기본 조건으로 되돌린다.
+- **[ProjectView](https://github.com/Kuku91010/portfolio-oop/blob/main/js/ProjectView.js)**는 결과 수, 카드, 검색 결과가 없는 경우의 안내를 DOM에 표시한다. 데이터 문자열은 HTML 이스케이프 후 삽입한다.
+- **[PortfolioController](https://github.com/Kuku91010/portfolio-oop/blob/main/js/app.js)**는 브라우저 이벤트를 받고 FilterState 변경, 저장소 조회, 뷰 갱신을 연결한다. 데이터는 [js/app.js](https://github.com/Kuku91010/portfolio-oop/blob/main/js/app.js)의 INITIAL_PROJECTS에 정의되어 Project 생성과 저장소 등록에 사용된다.
 
 객체들은 상속 대신 합성으로 연결했다. 프로젝트 종류마다 다른 동작이 필요한 상황이 아니므로 상속 구조는 추가하지 않았다. 이 선택은 현재 기능을 단순하게 유지하지만, 이후 항목마다 별도의 동작이 생기면 책임을 다시 나눌 필요가 있다.
 
@@ -42,7 +44,7 @@ ProjectView (카드와 결과 상태 표시)
 
 ## 동작 확인
 
-자동 검증은 [tests/verify.mjs](https://github.com/Kuku91010/portfolio-oop/blob/main/tests/verify.mjs)에서 수행한다. Node.js 환경에서 사용한 명령은 다음과 같다.
+자동 검증은 [tests/verify.mjs](https://github.com/Kuku91010/portfolio-oop/blob/main/tests/verify.mjs)에서 Project, ProjectRepository, FilterState의 규칙과 상태를 확인한다. Node.js 환경에서 사용한 명령은 다음과 같다.
 
 ~~~bash
 npm test
@@ -59,7 +61,7 @@ npm test
 | 상태 유지 | 잘못된 카테고리와 정렬 방향 요청 | 요청은 거부되고 기존 필터 상태가 유지됨 |
 | 검색 조건 해제 | 일치 결과가 없는 키워드 검색 후 초기화 | 0건에서 전체 두 항목으로 복구됨 |
 
-자동 검증은 도메인 규칙, 저장소, 필터 상태의 동작을 확인한다. 브라우저에서 실행되는 페이지는 [GitHub Pages](https://kuku91010.github.io/portfolio-oop/)에 게시되어 있다. 페이지 모듈을 로컬에서 실행할 때는 ES Modules를 지원하는 정적 서버가 필요하며, 별도의 빌드 과정은 없다.
+자동 검증은 도메인 규칙, 저장소, 필터 상태를 확인하며, DOM 렌더링과 실제 브라우저 이벤트를 자동화해 검사하지는 않는다. 브라우저에서 실행되는 페이지는 [GitHub Pages](https://kuku91010.github.io/portfolio-oop/)에 게시되어 있다. 페이지 모듈을 로컬에서 실행할 때는 ES Modules를 지원하는 정적 서버가 필요하며, 별도의 빌드 과정은 없다.
 
 ## 게시 및 출처
 
