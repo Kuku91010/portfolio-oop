@@ -19,7 +19,11 @@ export class FilterState {
   }
 
   setKeyword(newKeyword) {
-    this.#keyword = typeof newKeyword === "string" ? newKeyword.trim() : "";
+    if (typeof newKeyword !== "string") {
+      return false; // 잘못된 요청은 거부하고 기존 검색어를 유지
+    }
+    this.#keyword = newKeyword.trim();
+    return true;
   }
 
   setSortOrder(newOrder) {
